@@ -1,0 +1,13 @@
+[project]
+name = "30x-agenticrag"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.105.2",
+    "openai>=2.41.0",
+    "pydantic>=2.13.4",
+    "pydantic-ai>=1.105.0",
+    "pydantic-settings>=2.14.1",
+]
