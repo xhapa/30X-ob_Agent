@@ -1,0 +1,36 @@
+services:
+  api:
+    build: .
+    image: 30x-agenticrag:latest
+    container_name: 30x-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./knowledge:/app/knowledge:ro
+
+  cli:
+    build: .
+    image: 30x-agenticrag:latest
+    container_name: 30x-cli
+    command: python -m src.cli.app
+    stdin_open: true
+    tty: true
+    env_file:
+      - .env
+    volumes:
+      - ./knowledge:/app/knowledge:ro
+    profiles:
+      - cli
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: 30x-ngrok
+    command: http api:8000
+    environment:
+      - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN:-}
+    depends_on:
+      - api
+    ports:
+      - "4040:4040"
