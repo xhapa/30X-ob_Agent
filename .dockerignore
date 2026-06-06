@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+
+# Git
+.git/
+.gitignore
+
+# Docs (PDFs not needed at runtime; only knowledge/*.md is used)
+docs/
+
+# Environment (passed via docker-compose, not baked into image)
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
