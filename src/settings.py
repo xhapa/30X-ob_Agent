@@ -17,9 +17,8 @@ class Settings(BaseSettings):
     MAIN_LLM_NAME: str = "claude-haiku-4-5-20251001"
     # MAIN_LLM_NAME: str = "google/gemma-4-31B-it:deepinfra"
 
-    WHATSAPP_PHONE_NUM_ID : str
-    WHATSAPP_ACCESS_TOKEN : str
-    WHATSAPP_VERIFY_TOKEN : str = ""
-    WHATSAPP_SESSION_TTL : int = 300
+    TELEGRAM_BOT_TOKEN: str
+    TELEGRAM_WEBHOOK_SECRET: str = ""
+    TELEGRAM_SESSION_TTL: int = 300
 
 settings = Settings()

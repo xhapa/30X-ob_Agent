@@ -96,7 +96,7 @@ def grep(pattern: str, max_results: int = 30, context: int = 0) -> str:
     return "\n".join(lines)
 
 def read_file(path: str, offset: int = 1, limit: int = READ_MAX_LINES) -> str:
-    """Read a bounded line range from a file relative to the notes root."""
+    """Read a bounded line range from a file relative to the knowledge root."""
     # logger.info("read_file(path=%r, offset=%d, limit=%d)", path, offset, limit)
 
     safe = safe_path(path, KNOWLEDGE_DIR)
