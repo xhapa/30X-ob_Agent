@@ -24,13 +24,27 @@ services:
     profiles:
       - cli
 
+  ui:
+    build: .
+    image: xhapa/30x-agenticrag:latest
+    container_name: 30x-ui
+    command: python -m src.ui
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    volumes:
+      - ./knowledge:/app/knowledge:ro
+    profiles:
+      - ui
+
   ngrok:
     image: ngrok/ngrok:latest
     container_name: 30x-ngrok
-    command: http api:8000
+    command: http ui:7860
     environment:
       - NGROK_AUTHTOKEN=${NGROK_AUTHTOKEN:-}
     depends_on:
-      - api
+      - ui
     ports:
       - "4040:4040"
