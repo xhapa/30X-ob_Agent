@@ -15,4 +15,4 @@ async def webhook_post(request: Request):
     payload = await request.json()
     handler = request.app.state.telegram_handler
     await handler.process_webhook(payload)
-    return {"status": "ok"}
+    return {"status": "ok"} 

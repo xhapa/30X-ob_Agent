@@ -9,6 +9,16 @@ services:
       - .env
     volumes:
       - ./knowledge:/app/knowledge:ro
+    networks:
+      - default
+      - npm_default
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
 
   cli:
     build: .
@@ -35,6 +45,10 @@ services:
       - .env
     volumes:
       - ./knowledge:/app/knowledge:ro
+    networks:
+      - default
+      - npm_default
+    restart: unless-stopped
     profiles:
       - ui
 
@@ -48,3 +62,9 @@ services:
       - ui
     ports:
       - "4040:4040"
+    profiles:
+      - ngrok
+
+networks:
+  npm_default:
+    external: true
